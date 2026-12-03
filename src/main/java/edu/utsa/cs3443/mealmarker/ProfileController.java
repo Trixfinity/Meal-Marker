@@ -150,7 +150,7 @@ public class ProfileController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/mealmarker/userguide.fxml"));
                     Parent root = loader.load();
                     Stage stage = (Stage) confirmChangesButton.getScene().getWindow();
-                    stage.getScene().setRoot(root);
+                    MealMarkerApplication.setRootView(stage, root);
                 } catch (IOException e) {
                     System.out.println(e.getMessage());
                 }
