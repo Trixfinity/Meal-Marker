@@ -18,13 +18,13 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>21.0.6</version>
+            <version>27.0.1.1</version>
         </dependency>
 
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
-            <version>21.0.6</version>
+            <version>27.0.1.1</version>
         </dependency>
 
         <dependency>
@@ -48,8 +48,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <source>24</source>
-                    <target>24</target>
+                    <release>25</release>
                 </configuration>
             </plugin>
             <plugin>
@@ -62,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                edu.utsa.cs3443.fall2026demoproject/edu.utsa.cs3443.fall2026demoproject.MealMarkerApplication
+                                edu.utsa.cs.mealmarker/edu.utsa.cs3443.mealmarker.MealMarkerApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

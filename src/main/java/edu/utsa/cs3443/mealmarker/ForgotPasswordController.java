@@ -86,7 +86,7 @@ public class ForgotPasswordController {
             Parent root = loader.load();
 
             Stage stage = (Stage) goBackButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             e.printStackTrace();
         }

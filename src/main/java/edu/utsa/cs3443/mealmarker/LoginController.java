@@ -51,7 +51,7 @@ public class LoginController {
                 sideBarController.initData(user);
 
                 Stage stage = (Stage) loginButton.getScene().getWindow();
-                stage.getScene().setRoot(root);
+                MealMarkerApplication.setRootView(stage, root);
             } catch (IOException e) {
                 System.out.println(e.getMessage());
             }
@@ -68,7 +68,7 @@ public class LoginController {
             Parent root = loader.load();
 
             Stage stage = (Stage) createAccountButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",
@@ -83,7 +83,7 @@ public class LoginController {
             Parent root = loader.load();
 
             Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",

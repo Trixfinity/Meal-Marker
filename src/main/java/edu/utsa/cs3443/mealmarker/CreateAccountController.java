@@ -101,7 +101,7 @@ public class CreateAccountController {
             javafx.scene.Parent root = loader.load();
 
             Stage stage = (Stage) createAccountButton.getScene().getWindow();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         }catch(IOException e){
             System.out.println(e.getMessage());
         }
@@ -117,7 +117,7 @@ public class CreateAccountController {
             );
 
             Stage stage = (Stage) usernameTextField.getScene().getWindow();
-            stage.getScene().setRoot(loader.load());
+            MealMarkerApplication.setRootView(stage, loader.load());
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Navigation Error",

@@ -168,7 +168,7 @@ public class SideBarController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/mealmarker/login-view.fxml"));
             Parent root = loader.load();
             viewCache.clear();
-            stage.getScene().setRoot(root);
+            MealMarkerApplication.setRootView(stage, root);
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }

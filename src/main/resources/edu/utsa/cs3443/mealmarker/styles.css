@@ -43,6 +43,52 @@
     -fx-font-weight: bold;
 }
 
+/* JavaFX 27 Extended Window Title Bar (HeaderBar Shell) */
+.app-shell {
+    -fx-background-color: #032044;
+}
+
+.app-header-bar {
+    -fx-background-color: #032044;
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-padding: 0 14px 0 14px;
+    -fx-border-color: transparent transparent #153459 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.app-header-left {
+    -fx-padding: 0 8px 0 0;
+}
+
+.app-header-badge {
+    -fx-background-color: #F15A22;
+    -fx-background-radius: 6px;
+    -fx-min-width: 22px;
+    -fx-min-height: 22px;
+    -fx-max-width: 22px;
+    -fx-max-height: 22px;
+}
+
+.app-header-title {
+    -fx-font-family: "Arsenal", "Libre Franklin", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.app-header-center-pill {
+    -fx-background-color: #0D2E57;
+    -fx-background-radius: 999px;
+    -fx-border-color: #1C4270;
+    -fx-border-radius: 999px;
+    -fx-border-width: 1px;
+    -fx-padding: 3px 16px 3px 16px;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #C8DCFF;
+}
+
 /* Official UTSA Backgrounds */
 .limestone-bg {
     -fx-background-color: #F8F4F1; /* UTSA Limestone */
@@ -87,6 +133,7 @@
     -fx-alignment: CENTER_LEFT;
     -fx-graphic-text-gap: 10px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.16s ease, -fx-text-fill 0.16s ease;
 }
 
 .sidebar-nav-btn:hover {
@@ -147,6 +194,7 @@
     -fx-padding: 6px 10px 6px 8px;
     -fx-graphic-text-gap: 10px;
     -fx-cursor: hand;
+    transition: -fx-text-fill 0.16s ease;
 }
 
 .sidebar-logout-btn:hover {
@@ -188,6 +236,7 @@
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 28px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease;
 }
 
 .auth-login-btn:hover {
@@ -200,6 +249,7 @@
     -fx-text-fill: #FFFFFF;
     -fx-font-size: 24px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease;
 }
 
 .auth-navy-btn:hover {
@@ -266,6 +316,7 @@
     -fx-font-size: 24px;
     -fx-font-weight: bold;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease;
 }
 
 .btn-confirm-changes:hover {
@@ -296,6 +347,7 @@
     -fx-border-width: 1px;
     -fx-border-radius: 14px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease;
 }
 
 .quick-action-dark:hover {
@@ -309,10 +361,12 @@
     -fx-border-width: 1px;
     -fx-border-radius: 14px;
     -fx-cursor: hand;
+    transition: -fx-border-color 0.18s ease, -fx-background-color 0.18s ease;
 }
 
 .quick-action-light:hover {
     -fx-border-color: #F15A22;
+    -fx-background-color: #FFFBF9;
 }
 
 .btn-orange-primary {
@@ -323,6 +377,7 @@
     -fx-font-size: 13px;
     -fx-padding: 8px 16px 8px 16px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease;
 }
 
 .btn-orange-primary:hover {
@@ -340,10 +395,12 @@
     -fx-font-size: 13px;
     -fx-padding: 8px 14px 8px 14px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease, -fx-border-color 0.18s ease;
 }
 
 .btn-secondary-outline:hover {
     -fx-background-color: #F8F4F1;
+    -fx-border-color: #032044;
 }
 
 /* Progress Bars (Budget & Nutrition) */
@@ -483,6 +540,7 @@
     -fx-font-weight: bold;
     -fx-padding: 12px 22px 12px 22px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease, -fx-text-fill 0.18s ease;
 }
 
 .guide-read-btn:hover {
@@ -499,6 +557,7 @@
     -fx-padding: 20px 24px 20px 24px;
     -fx-cursor: hand;
     -fx-alignment: CENTER_LEFT;
+    transition: -fx-background-color 0.18s ease, -fx-border-color 0.18s ease;
 }
 
 .guide-topic-card:hover {
@@ -524,6 +583,7 @@
     -fx-pref-width: 137px;
     -fx-pref-height: 44px;
     -fx-cursor: hand;
+    transition: -fx-background-color 0.18s ease, -fx-text-fill 0.18s ease;
 }
 
 .guide-close-btn:hover {
@@ -582,4 +642,43 @@
 .mm-combo-box-popup .list-view .list-cell:selected {
     -fx-background-color: #FFF4EE;
     -fx-text-fill: #032044;
+}
+
+/* JavaFX 27 Responsive & Accessibility Media Queries */
+@media (max-width: 1120px) {
+    .sidebar {
+        -fx-pref-width: 204px;
+        -fx-min-width: 204px;
+        -fx-max-width: 204px;
+    }
+
+    .top-date-bar {
+        -fx-padding: 12px 20px 12px 20px;
+    }
+
+    .guide-topic-card {
+        -fx-padding: 14px 18px 14px 18px;
+    }
+
+    .utsa-navy-strip {
+        -fx-pref-width: 72px;
+        -fx-min-width: 56px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-nav-btn,
+    .sidebar-logout-btn,
+    .auth-login-btn,
+    .auth-navy-btn,
+    .btn-confirm-changes,
+    .quick-action-dark,
+    .quick-action-light,
+    .btn-orange-primary,
+    .btn-secondary-outline,
+    .guide-read-btn,
+    .guide-topic-card,
+    .guide-close-btn {
+        transition: none;
+    }
 }
