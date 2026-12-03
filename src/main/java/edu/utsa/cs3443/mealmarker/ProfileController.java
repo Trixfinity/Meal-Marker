@@ -4,7 +4,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -126,8 +125,10 @@ public class ProfileController {
     @FXML
     void onConfirmChangesButtonClick(ActionEvent event) {
         usernameIsTaken.setText("");
-        if (idTakenLabel != null) idTakenLabel.setText("");
-        if (emailTakenLabel != null) emailTakenLabel.setText("");
+        if (idTakenLabel != null)
+            idTakenLabel.setText("");
+        if (emailTakenLabel != null)
+            emailTakenLabel.setText("");
 
         String newEmail = studentEmailTextField.getText();
         String newID = studentIDTextField.getText();
@@ -140,14 +141,16 @@ public class ProfileController {
 
             if (sideBarController != null) {
                 sideBarController.refreshUserDisplay(this.user);
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Profile Updated");
-                alert.setHeaderText(null);
-                alert.setContentText("Your profile and dietary preferences have been saved.");
-                alert.showAndWait();
+                MealMarkerApplication.showAlert(
+                        confirmChangesButton != null && confirmChangesButton.getScene() != null
+                                ? confirmChangesButton.getScene().getWindow()
+                                : null,
+                        "Profile Updated",
+                        "Your profile and dietary preferences have been saved.");
             } else {
                 try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/mealmarker/userguide.fxml"));
+                    FXMLLoader loader = new FXMLLoader(
+                            getClass().getResource("/edu/utsa/cs3443/mealmarker/userguide.fxml"));
                     Parent root = loader.load();
                     Stage stage = (Stage) confirmChangesButton.getScene().getWindow();
                     MealMarkerApplication.setRootView(stage, root);
@@ -160,7 +163,8 @@ public class ProfileController {
         }
     }
 
-    public void updateUser(String currentUsername, String newUsername, String newPassword, String newID, String newEmail) {
+    public void updateUser(String currentUsername, String newUsername, String newPassword, String newID,
+            String newEmail) {
         ArrayList<String> updatedPrefs = new ArrayList<>(selectedPrefernces);
         if (this.user != null) {
             this.user.setUsername(newUsername);
@@ -233,7 +237,8 @@ public class ProfileController {
 
     public String convertUserToLine(User u) {
         StringBuilder sb = new StringBuilder();
-        sb.append(u.getUsername()).append(",").append(u.getStudentID()).append(",").append(u.getStudentEmail()).append(",")
+        sb.append(u.getUsername()).append(",").append(u.getStudentID()).append(",").append(u.getStudentEmail())
+                .append(",")
                 .append(u.getPassword()).append(",").append(u.getBudget());
         if (u.getPreferences() != null) {
             for (String pref : u.getPreferences()) {
@@ -272,17 +277,28 @@ public class ProfileController {
             return;
         }
         ArrayList<String> prefs = user.getPreferences();
-        if (glutenFreeCheck != null) glutenFreeCheck.setSelected(prefs.contains("Gluten-free"));
-        if (vegetarianCheck != null) vegetarianCheck.setSelected(prefs.contains("Vegetarian"));
-        if (veganCheck != null) veganCheck.setSelected(prefs.contains("Vegan"));
-        if (pescatarianCheck != null) pescatarianCheck.setSelected(prefs.contains("Pescatarian"));
-        if (highProteinCheck != null) highProteinCheck.setSelected(prefs.contains("High protein"));
-        if (eggsCheck != null) eggsCheck.setSelected(prefs.contains("Eggs"));
-        if (peanutsCheck != null) peanutsCheck.setSelected(prefs.contains("Peanuts"));
-        if (soyCheck != null) soyCheck.setSelected(prefs.contains("Soy"));
-        if (wheatCheck != null) wheatCheck.setSelected(prefs.contains("Wheat"));
-        if (fishCheck != null) fishCheck.setSelected(prefs.contains("Fish"));
-        if (shellfishCheck != null) shellfishCheck.setSelected(prefs.contains("Shellfish"));
+        if (glutenFreeCheck != null)
+            glutenFreeCheck.setSelected(prefs.contains("Gluten-free"));
+        if (vegetarianCheck != null)
+            vegetarianCheck.setSelected(prefs.contains("Vegetarian"));
+        if (veganCheck != null)
+            veganCheck.setSelected(prefs.contains("Vegan"));
+        if (pescatarianCheck != null)
+            pescatarianCheck.setSelected(prefs.contains("Pescatarian"));
+        if (highProteinCheck != null)
+            highProteinCheck.setSelected(prefs.contains("High protein"));
+        if (eggsCheck != null)
+            eggsCheck.setSelected(prefs.contains("Eggs"));
+        if (peanutsCheck != null)
+            peanutsCheck.setSelected(prefs.contains("Peanuts"));
+        if (soyCheck != null)
+            soyCheck.setSelected(prefs.contains("Soy"));
+        if (wheatCheck != null)
+            wheatCheck.setSelected(prefs.contains("Wheat"));
+        if (fishCheck != null)
+            fishCheck.setSelected(prefs.contains("Fish"));
+        if (shellfishCheck != null)
+            shellfishCheck.setSelected(prefs.contains("Shellfish"));
     }
 
     public void onCheckBoxButtonClicked(ActionEvent event) {
@@ -305,8 +321,8 @@ public class ProfileController {
 
     private void clearAllCheckBoxes() {
         CheckBox[] boxes = {
-            glutenFreeCheck, vegetarianCheck, veganCheck, pescatarianCheck, highProteinCheck,
-            eggsCheck, peanutsCheck, soyCheck, wheatCheck, fishCheck, shellfishCheck
+                glutenFreeCheck, vegetarianCheck, veganCheck, pescatarianCheck, highProteinCheck,
+                eggsCheck, peanutsCheck, soyCheck, wheatCheck, fishCheck, shellfishCheck
         };
         for (CheckBox box : boxes) {
             if (box != null) {

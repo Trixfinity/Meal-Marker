@@ -3,7 +3,6 @@ package edu.utsa.cs3443.mealmarker;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -68,11 +67,11 @@ public class ForgotPasswordController {
         if (found) {
             statusLabel.setStyle("-fx-text-fill: #34775C; -fx-font-size: 14px;");
             statusLabel.setText("Password reset instructions have been sent to " + email + ".");
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Password Reset");
-            alert.setHeaderText(null);
-            alert.setContentText("If an account is associated with " + email + ", password reset instructions have been sent.");
-            alert.showAndWait();
+            MealMarkerApplication.showAlert(
+                    emailTextField != null && emailTextField.getScene() != null ? emailTextField.getScene().getWindow() : null,
+                    "Password Reset",
+                    "If an account is associated with " + email + ", password reset instructions have been sent."
+            );
         } else {
             statusLabel.setStyle("-fx-text-fill: #E53935; -fx-font-size: 14px;");
             statusLabel.setText("No account was found with that email address.");

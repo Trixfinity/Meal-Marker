@@ -17,20 +17,20 @@
 <BorderPane styleClass="limestone-bg" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.mealmarker.BudgetController">
     <!-- Orange UTSA Banner Header -->
     <top>
-        <HBox alignment="CENTER" prefHeight="84.0" styleClass="utsa-orange-banner" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER" maxHeight="92.0" minHeight="92.0" prefHeight="92.0" styleClass="utsa-orange-banner" BorderPane.alignment="CENTER">
             <padding>
-                <Insets bottom="6.0" left="24.0" right="24.0" top="6.0" />
+                <Insets bottom="8.0" left="28.0" right="28.0" top="8.0" />
             </padding>
             <children>
-                <ImageView fitHeight="72.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="74.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
                     <image>
                         <Image url="@../../../../images/white-utensils.png" />
                     </image>
                 </ImageView>
                 <Region HBox.hgrow="ALWAYS" />
-                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 38px;" styleClass="utsa-heading" text="Budget &amp; Nutrition" />
+                <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 46px;" styleClass="utsa-heading" text="Budget &amp; Nutrition" />
                 <Region HBox.hgrow="ALWAYS" />
-                <ImageView fitHeight="72.0" fitWidth="48.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true" rotate="180.0">
+                <ImageView fitHeight="74.0" fitWidth="50.0" nodeOrientation="RIGHT_TO_LEFT" pickOnBounds="true" preserveRatio="true" rotate="180.0" HBox.hgrow="NEVER">
                     <image>
                         <Image url="@../../../../images/white-utensils.png" />
                     </image>

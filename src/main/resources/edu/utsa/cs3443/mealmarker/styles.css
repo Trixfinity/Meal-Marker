@@ -55,11 +55,17 @@
 }
 
 .root {
-    -fx-font-family: "Libre Franklin", "Libre Franklin Thin Regular", "Segoe UI", system-ui, sans-serif;
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", "Segoe UI", system-ui, sans-serif;
+}
+
+.text-input,
+.text-field,
+.password-field {
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", "Segoe UI", system-ui, sans-serif;
 }
 
 .utsa-heading {
-    -fx-font-family: "Arsenal", "Libre Franklin", sans-serif;
+    -fx-font-family: "Arsenal", "Libre Franklin Thin Bold", sans-serif;
     -fx-font-weight: bold;
 }
 
@@ -107,6 +113,23 @@
     -fx-font-size: 11.5px;
     -fx-font-weight: 600;
     -fx-text-fill: #C8DCFF;
+}
+
+.app-dialog-header-title {
+    -fx-font-family: "Arsenal", "Libre Franklin Thin Bold", sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.app-dialog-body {
+    -fx-background-color: #F8F4F1;
+}
+
+.app-dialog-message {
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #032044;
 }
 
 /* Official UTSA Backgrounds */
@@ -240,6 +263,7 @@
     -fx-border-radius: 12px;
     -fx-text-fill: #FFFFFF;
     -fx-prompt-text-fill: #F8F4F1;
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", sans-serif;
     -fx-font-size: 20px;
     -fx-padding: 10px 16px 10px 16px;
 }
@@ -298,13 +322,13 @@
 }
 
 .profile-field-box {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #032044;
     -fx-background-radius: 14px;
-    -fx-border-color: #D5CFC8;
+    -fx-border-color: #1A3A63;
     -fx-border-width: 1px;
     -fx-border-radius: 14px;
     -fx-padding: 14px 18px 14px 18px;
-    -fx-effect: dropshadow(three-pass-box, rgba(3, 32, 68, 0.04), 10, 0, 0, 2);
+    -fx-effect: dropshadow(three-pass-box, rgba(3, 32, 68, 0.14), 10, 0, 0, 3);
 }
 
 .gray-centered-input {
@@ -316,6 +340,7 @@
     -fx-text-fill: #332F21;
     -fx-prompt-text-fill: #586578;
     -fx-alignment: CENTER;
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", sans-serif;
     -fx-font-size: 13px;
     -fx-padding: 7px 12px 7px 12px;
 }
@@ -328,12 +353,13 @@
 .profile-rounded-input {
     -fx-background-color: #F8F4F1;
     -fx-background-radius: 10px;
-    -fx-border-color: #D5CFC8;
-    -fx-border-width: 1px;
+    -fx-border-color: #1E3D66;
+    -fx-border-width: 1.5px;
     -fx-border-radius: 10px;
     -fx-text-fill: #032044;
     -fx-prompt-text-fill: #586578;
     -fx-alignment: CENTER_LEFT;
+    -fx-font-family: "Libre Franklin Thin Regular", "Libre Franklin Thin", sans-serif;
     -fx-font-size: 14px;
     -fx-padding: 9px 14px 9px 14px;
 }
@@ -341,7 +367,7 @@
 .profile-rounded-input:focused {
     -fx-background-color: #FFFFFF;
     -fx-border-color: #F15A22;
-    -fx-border-width: 1.5px;
+    -fx-border-width: 2px;
 }
 
 .btn-confirm-changes {
@@ -511,12 +537,12 @@
 
 /* Profile Diet Preferences Dropdown */
 .diet-dropdown-box {
-    -fx-background-color: #FFFFFF;
+    -fx-background-color: #032044;
     -fx-background-radius: 14px;
-    -fx-border-color: #D5CFC8;
+    -fx-border-color: #1A3A63;
     -fx-border-radius: 14px;
     -fx-border-width: 1px;
-    -fx-effect: dropshadow(three-pass-box, rgba(3, 32, 68, 0.04), 10, 0, 0, 2);
+    -fx-effect: dropshadow(three-pass-box, rgba(3, 32, 68, 0.14), 10, 0, 0, 3);
 }
 
 .diet-dropdown-header {
@@ -528,18 +554,18 @@
 }
 
 .diet-dropdown-header:hover {
-    -fx-background-color: #FAF8F6;
+    -fx-background-color: #0E315E;
 }
 
 .diet-checkbox {
-    -fx-text-fill: #032044;
+    -fx-text-fill: #F8F4F1;
     -fx-font-size: 14px;
     -fx-cursor: hand;
 }
 
 .diet-checkbox .box {
-    -fx-background-color: #FFFFFF;
-    -fx-border-color: #B4BDC7;
+    -fx-background-color: #032044;
+    -fx-border-color: #C8DCFF;
     -fx-border-width: 1.5px;
     -fx-border-radius: 5px;
     -fx-pref-width: 18px;
@@ -578,22 +604,23 @@
 .scroll-bar:vertical,
 .scroll-bar:horizontal {
     -fx-background-color: transparent;
-    -fx-padding: 2px;
 }
 
 .scroll-bar:vertical {
-    -fx-pref-width: 10px;
-    -fx-min-width: 10px;
+    -fx-pref-width: 12px;
+    -fx-min-width: 12px;
+    -fx-padding: 2px 3px 2px 3px;
 }
 
 .scroll-bar:horizontal {
-    -fx-pref-height: 10px;
-    -fx-min-height: 10px;
+    -fx-pref-height: 12px;
+    -fx-min-height: 12px;
+    -fx-padding: 3px 2px 3px 2px;
 }
 
 .scroll-bar > .track,
 .scroll-bar > .track-background {
-    -fx-background-color: transparent;
+    -fx-background-color: rgba(3, 32, 68, 0.06);
     -fx-border-color: transparent;
     -fx-background-radius: 999px;
 }
@@ -618,17 +645,43 @@
 }
 
 .scroll-bar > .thumb {
-    -fx-background-color: rgba(88, 101, 120, 0.34);
+    -fx-background-color: #8B99AC;
     -fx-background-radius: 999px;
-    -fx-background-insets: 2px;
+    -fx-background-insets: 0;
 }
 
-.scroll-bar > .thumb:hover {
-    -fx-background-color: rgba(3, 32, 68, 0.56);
+.scroll-bar:vertical > .thumb:hover {
+    -fx-background-color: #4D77F9;
 }
 
-.scroll-bar > .thumb:pressed {
+.scroll-bar:vertical > .thumb:pressed {
+    -fx-background-color: #265BF7; /* Blue when holding vertical scrollbar */
+}
+
+.scroll-bar:horizontal > .thumb:hover {
+    -fx-background-color: #F47C4E;
+}
+
+.scroll-bar:horizontal > .thumb:pressed {
+    -fx-background-color: #F15A22; /* Orange when holding horizontal scrollbar */
+}
+
+/* Profile Diet Preferences: orange vertical scrollbar to contrast with dark blue card */
+.diet-dropdown-box .scroll-bar > .track,
+.diet-dropdown-box .scroll-bar > .track-background {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.diet-dropdown-box .scroll-bar:vertical > .thumb {
+    -fx-background-color: #F47C4E;
+}
+
+.diet-dropdown-box .scroll-bar:vertical > .thumb:hover {
     -fx-background-color: #F15A22;
+}
+
+.diet-dropdown-box .scroll-bar:vertical > .thumb:pressed {
+    -fx-background-color: #D3430D;
 }
 
 /* User Guide — Clean */
@@ -640,30 +693,38 @@
 .guide-getting-started-card {
     -fx-effect: null;
     -fx-background-color: #FEF3EF;
-    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
     -fx-border-color: #F15A22;
-    -fx-border-radius: 8px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
     -fx-border-width: 1px;
+    -fx-padding: 0;
     -fx-cursor: hand;
     transition: -fx-background-color 0.18s ease, -fx-border-color 0.18s ease;
 }
 
 .guide-getting-started-card:hover {
-    -fx-background-color: #FDE8E0;
+    -fx-background-color: #FDE5DC;
+    -fx-border-color: #D3430D;
 }
 
 .guide-topic-card {
+    -fx-effect: null;
     -fx-background-color: #FFFFFF;
-    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
     -fx-border-color: #F15A22;
-    -fx-border-radius: 8px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
     -fx-border-width: 1px;
     -fx-cursor: hand;
     transition: -fx-background-color 0.18s ease, -fx-border-color 0.18s ease;
 }
 
 .guide-topic-card:hover {
-    -fx-background-color: #FDE8E0;
+    -fx-background-color: #FDE5DC;
+    -fx-border-color: #D3430D;
 }
 
 .guide-popup-card {
@@ -744,9 +805,9 @@
 /* JavaFX 27 Responsive & Accessibility Media Queries */
 @media (max-width: 1120px) {
     .sidebar {
-        -fx-pref-width: 214px;
-        -fx-min-width: 214px;
-        -fx-max-width: 214px;
+        -fx-pref-width: 224px;
+        -fx-min-width: 224px;
+        -fx-max-width: 224px;
     }
 
     .sidebar-nav-btn,

@@ -3,9 +3,7 @@ package edu.utsa.cs3443.mealmarker;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -492,7 +490,11 @@ public class HomeController {
     @FXML
     private void handleRemoveMeal() {
         if (todaysMealsListView.getItems().isEmpty()) {
-            new Alert(Alert.AlertType.INFORMATION, "There are no meals logged for today.").showAndWait();
+            MealMarkerApplication.showAlert(
+                    todaysMealsListView.getScene() != null ? todaysMealsListView.getScene().getWindow() : null,
+                    "Today's Meals",
+                    "There are no meals logged for today."
+            );
             return;
         }
 
@@ -501,10 +503,10 @@ public class HomeController {
             index = 0;
         }
 
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to remove this meal from today?");
-        confirmation.setTitle("Remove Meal");
-
-        if (confirmation.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+        if (!MealMarkerApplication.showConfirmation(
+                todaysMealsListView.getScene() != null ? todaysMealsListView.getScene().getWindow() : null,
+                "Remove Meal",
+                "Are you sure you want to remove this meal from today?")) {
             return;
         }
 

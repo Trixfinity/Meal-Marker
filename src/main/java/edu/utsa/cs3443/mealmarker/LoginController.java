@@ -3,7 +3,6 @@ package edu.utsa.cs3443.mealmarker;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -92,10 +91,10 @@ public class LoginController {
     }
 
     private void showAlert(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        MealMarkerApplication.showAlert(
+                loginButton != null && loginButton.getScene() != null ? loginButton.getScene().getWindow() : null,
+                title,
+                message
+        );
     }
 }
